@@ -25,7 +25,7 @@ async function getRepositories() {
 
     const data = await response.json();
 
-    if (data.length === 0) break;
+    if (!data.length) break;
 
     repos = repos.concat(data);
     page++;
@@ -47,9 +47,17 @@ async function getLanguages(repo) {
   return response.json();
 }
 
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 async function generate() {
   const repos = await getRepositories();
-
   const languageTotals = {};
 
   for (const repo of repos) {
@@ -64,8 +72,12 @@ async function generate() {
   }
 
   const languages = Object.entries(languageTotals)
-    .sort((a, b) => b[1] - a[1])
-    .map(([language]) => language);
+    .sort((a, b) => b[1] - a[1]);
+
+  const totalBytes = languages.reduce(
+    (total, [, bytes]) => total + bytes,
+    0
+  );
 
   // Skill Icons mappings
   const iconMap = {
@@ -103,95 +115,127 @@ async function generate() {
     Makefile: "linux",
   };
 
-  const cards = languages.map((language) => {
+  const columns = 6;
+  const cardWidth = 130;
+  const cardHeight = 100;
+  const gap = 14;
+  const padding = 20;
+
+  const rows = Math.ceil(languages.length / columns);
+
+  const width = columns * cardWidth + (columns - 1) * gap + padding * 2;
+  const height = rows * cardHeight + (rows - 1) * gap + padding * 2;
+
+  const cards = languages.map(([language, bytes], index) => {
+    const row = Math.floor(index / columns);
+    const col = index % columns;
+
+    const x = padding + col * (cardWidth + gap);
+    const y = padding + row * (cardHeight + gap);
+
     const icon = iconMap[language];
+    const percent = totalBytes
+      ? ((bytes / totalBytes) * 100).toFixed(1)
+      : "0.0";
+
+    const iconX = x + cardWidth / 2 - 20;
+    const iconY = y + 12;
+
+    const iconSvg = icon
+      ? `
+        <image
+          x="${iconX}"
+          y="${iconY}"
+          width="40"
+          height="40"
+          href="https://skillicons.dev/icons?i=${icon}"
+          xlink:href="https://skillicons.dev/icons?i=${icon}"
+        />
+      `
+      : `
+        <rect
+          x="${iconX}"
+          y="${iconY}"
+          width="40"
+          height="40"
+          rx="8"
+          fill="#30363d"
+        />
+        <text
+          x="${x + cardWidth / 2}"
+          y="${iconY + 26}"
+          font-size="16"
+          font-weight="bold"
+          fill="#ffffff"
+          text-anchor="middle"
+        >${escapeXml(language.slice(0, 2))}</text>
+      `;
 
     return `
-      <div class="language">
-        ${
-          icon
-            ? `<img src="https://skillicons.dev/icons?i=${icon}"
-                    width="40" height="40"
-                    alt="${language} icon"/>`
-            : `<div class="fallback">${language.slice(0, 2)}</div>`
-        }
-        <span>${language}</span>
-      </div>
+      <g>
+        <rect
+          x="${x}"
+          y="${y}"
+          width="${cardWidth}"
+          height="${cardHeight}"
+          rx="12"
+          fill="#161b22"
+          stroke="#30363d"
+          stroke-width="1"
+        />
+
+        ${iconSvg}
+
+        <text
+          x="${x + cardWidth / 2}"
+          y="${y + 65}"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="13"
+          font-weight="bold"
+          fill="#c9d1d9"
+          text-anchor="middle"
+        >${escapeXml(language)}</text>
+
+        <text
+          x="${x + cardWidth / 2}"
+          y="${y + 83}"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="11"
+          fill="#8b949e"
+          text-anchor="middle"
+        >${percent}%</text>
+      </g>
     `;
   });
 
-  const rows = Math.ceil(languages.length / 6);
-  const height = Math.max(150, rows * 110 + 40);
-
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg"
-       width="900"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       width="${width}"
        height="${height}"
-       viewBox="0 0 900 ${height}">
+       viewBox="0 0 ${width} ${height}">
 
-    <foreignObject width="900" height="${height}" x="0" y="0">
-      <div xmlns="http://www.w3.org/1999/xhtml">
+    <rect
+      width="${width}"
+      height="${height}"
+      rx="15"
+      fill="#0d1117"
+    />
 
-        <style>
-          body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-          }
+    ${cards.join("")}
 
-          .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-            padding: 20px;
-          }
-
-          .language {
-            width: 120px;
-            height: 85px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            background: #161b22;
-            color: #c9d1d9;
-            font-size: 14px;
-          }
-
-          img {
-            object-fit: contain;
-          }
-
-          .fallback {
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background: #30363d;
-            color: #ffffff;
-            font-weight: bold;
-          }
-        </style>
-
-        <div class="container">
-          ${cards.join("")}
-        </div>
-
-      </div>
-    </foreignObject>
-  </svg>`;
+  </svg>
+  `;
 
   fs.mkdirSync("./profile", { recursive: true });
 
   fs.writeFileSync("./profile/languages.svg", svg);
 
   console.log("Languages SVG generated successfully!");
-  console.log("Languages detected:", languages.join(", "));
+  console.log(
+    "Languages detected:",
+    languages.map(([name]) => name).join(", ")
+  );
 }
 
 generate().catch((error) => {
