@@ -1,7 +1,12 @@
 
-  <svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
-    <foreignObject width="900" height="100%" x="0" y="0">
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="900"
+       height="480"
+       viewBox="0 0 900 480">
+
+    <foreignObject width="900" height="480" x="0" y="0">
       <div xmlns="http://www.w3.org/1999/xhtml">
+
         <style>
           body {
             margin: 0;
@@ -34,203 +39,180 @@
           img {
             object-fit: contain;
           }
+
+          .fallback {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #30363d;
+            color: #ffffff;
+            font-weight: bold;
+          }
         </style>
 
         <div class="container">
           
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-             width="40" height="40"
-             alt="TypeScript"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=ts"
+                    width="40" height="40"
+                    alt="TypeScript icon"/>
         <span>TypeScript</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-             width="40" height="40"
-             alt="JavaScript"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=js"
+                    width="40" height="40"
+                    alt="JavaScript icon"/>
         <span>JavaScript</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-             width="40" height="40"
-             alt="Python"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=py"
+                    width="40" height="40"
+                    alt="Python icon"/>
         <span>Python</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
-             width="40" height="40"
-             alt="PHP"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=php"
+                    width="40" height="40"
+                    alt="PHP icon"/>
         <span>PHP</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-             width="40" height="40"
-             alt="HTML"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=html"
+                    width="40" height="40"
+                    alt="HTML icon"/>
         <span>HTML</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-             width="40" height="40"
-             alt="CSS"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=css"
+                    width="40" height="40"
+                    alt="CSS icon"/>
         <span>CSS</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
-             width="40" height="40"
-             alt="C++"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=cpp"
+                    width="40" height="40"
+                    alt="C++ icon"/>
         <span>C++</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blade/blade-original.svg"
-             width="40" height="40"
-             alt="Blade"
-             onerror="this.style.display='none'"/>
+        <div class="fallback">Bl</div>
         <span>Blade</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg"
-             width="40" height="40"
-             alt="Kotlin"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=kotlin"
+                    width="40" height="40"
+                    alt="Kotlin icon"/>
         <span>Kotlin</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-             width="40" height="40"
-             alt="Java"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=java"
+                    width="40" height="40"
+                    alt="Java icon"/>
         <span>Java</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg"
-             width="40" height="40"
-             alt="Go"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=go"
+                    width="40" height="40"
+                    alt="Go icon"/>
         <span>Go</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg"
-             width="40" height="40"
-             alt="PowerShell"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=powershell"
+                    width="40" height="40"
+                    alt="PowerShell icon"/>
         <span>PowerShell</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg"
-             width="40" height="40"
-             alt="Dart"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=dart"
+                    width="40" height="40"
+                    alt="Dart icon"/>
         <span>Dart</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cmake/cmake-original.svg"
-             width="40" height="40"
-             alt="CMake"
-             onerror="this.style.display='none'"/>
+        <div class="fallback">CM</div>
         <span>CMake</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg"
-             width="40" height="40"
-             alt="Shell"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=bash"
+                    width="40" height="40"
+                    alt="Shell icon"/>
         <span>Shell</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scss/scss-original.svg"
-             width="40" height="40"
-             alt="SCSS"
-             onerror="this.style.display='none'"/>
+        <div class="fallback">SC</div>
         <span>SCSS</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/makefile/makefile-original.svg"
-             width="40" height="40"
-             alt="Makefile"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=linux"
+                    width="40" height="40"
+                    alt="Makefile icon"/>
         <span>Makefile</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/plpgsql/plpgsql-original.svg"
-             width="40" height="40"
-             alt="PLpgSQL"
-             onerror="this.style.display='none'"/>
+        <div class="fallback">PL</div>
         <span>PLpgSQL</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dockerfile/dockerfile-original.svg"
-             width="40" height="40"
-             alt="Dockerfile"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=docker"
+                    width="40" height="40"
+                    alt="Dockerfile icon"/>
         <span>Dockerfile</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"
-             width="40" height="40"
-             alt="C"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=c"
+                    width="40" height="40"
+                    alt="C icon"/>
         <span>C</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/inno setup/inno setup-original.svg"
-             width="40" height="40"
-             alt="Inno Setup"
-             onerror="this.style.display='none'"/>
+        <div class="fallback">In</div>
         <span>Inno Setup</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg"
-             width="40" height="40"
-             alt="Swift"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=swift"
+                    width="40" height="40"
+                    alt="Swift icon"/>
         <span>Swift</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hack/hack-original.svg"
-             width="40" height="40"
-             alt="Hack"
-             onerror="this.style.display='none'"/>
+        <div class="fallback">Ha</div>
         <span>Hack</span>
       </div>
     
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/objectivec/objectivec-original.svg"
-             width="40" height="40"
-             alt="Objective-C"
-             onerror="this.style.display='none'"/>
+        <img src="https://skillicons.dev/icons?i=objectivec"
+                    width="40" height="40"
+                    alt="Objective-C icon"/>
         <span>Objective-C</span>
       </div>
     
         </div>
+
       </div>
     </foreignObject>
   </svg>
