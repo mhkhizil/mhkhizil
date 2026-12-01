@@ -91,6 +91,15 @@
 </p>
 
 ---
+### 📊 GitHub Overview
+
+<p align="center">
+  <img src="./profile/stats.svg" height="180" alt="GitHub Stats"/>
+</p>
+
+<p align="center">
+  <img src="./profile/languages.svg" width="100%" alt="All Programming Languages Used"/>
+</p>
 
 ### 🏆 GitHub Achievements
 
