@@ -1,3 +1,4 @@
+
 const fs = require("fs");
 
 const username = "mhkhizil";
@@ -57,7 +58,8 @@ async function generate() {
     const languages = await getLanguages(repo);
 
     for (const [language, bytes] of Object.entries(languages)) {
-      languageTotals[language] = (languageTotals[language] || 0) + bytes;
+      languageTotals[language] =
+        (languageTotals[language] || 0) + bytes;
     }
   }
 
@@ -65,26 +67,27 @@ async function generate() {
     .sort((a, b) => b[1] - a[1])
     .map(([language]) => language);
 
+  // Skill Icons mappings
   const iconMap = {
-    JavaScript: "javascript",
-    TypeScript: "typescript",
-    Python: "python",
+    JavaScript: "js",
+    TypeScript: "ts",
+    Python: "py",
     PHP: "php",
     Java: "java",
     C: "c",
-    "C++": "cplusplus",
-    "C#": "csharp",
+    "C++": "cpp",
+    "C#": "cs",
     Go: "go",
     Rust: "rust",
     Ruby: "ruby",
     Kotlin: "kotlin",
     Swift: "swift",
     Dart: "dart",
-    HTML: "html5",
-    CSS: "css3",
+    HTML: "html",
+    CSS: "css",
     Shell: "bash",
     SQL: "mysql",
-    Vue: "vuejs",
+    Vue: "vue",
     Svelte: "svelte",
     Lua: "lua",
     Scala: "scala",
@@ -95,32 +98,40 @@ async function generate() {
     Solidity: "solidity",
     "Objective-C": "objectivec",
     PowerShell: "powershell",
+    Dockerfile: "docker",
+    Markdown: "md",
+    Makefile: "linux",
   };
 
   const cards = languages.map((language) => {
-    const icon = iconMap[language] || language.toLowerCase();
+    const icon = iconMap[language];
 
     return `
       <div class="language">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${icon}/${icon}-original.svg"
-             width="40" height="40"
-             alt="${language}"
-             onerror="this.style.display='none'"/>
+        ${
+          icon
+            ? `<img src="https://skillicons.dev/icons?i=${icon}"
+                    width="40" height="40"
+                    alt="${language} icon"/>`
+            : `<div class="fallback">${language.slice(0, 2)}</div>`
+        }
         <span>${language}</span>
       </div>
     `;
   });
 
+  const rows = Math.ceil(languages.length / 6);
+  const height = Math.max(150, rows * 110 + 40);
+
   const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="900" height="${Math.max(
-    150,
-    Math.ceil(languages.length / 6) * 100 + 60
-  )}" viewBox="0 0 900 ${Math.max(
-    150,
-    Math.ceil(languages.length / 6) * 100 + 60
-  )}">
-    <foreignObject width="900" height="100%" x="0" y="0">
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="900"
+       height="${height}"
+       viewBox="0 0 900 ${height}">
+
+    <foreignObject width="900" height="${height}" x="0" y="0">
       <div xmlns="http://www.w3.org/1999/xhtml">
+
         <style>
           body {
             margin: 0;
@@ -153,19 +164,34 @@ async function generate() {
           img {
             object-fit: contain;
           }
+
+          .fallback {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #30363d;
+            color: #ffffff;
+            font-weight: bold;
+          }
         </style>
 
         <div class="container">
           ${cards.join("")}
         </div>
+
       </div>
     </foreignObject>
   </svg>`;
 
   fs.mkdirSync("./profile", { recursive: true });
+
   fs.writeFileSync("./profile/languages.svg", svg);
 
   console.log("Languages SVG generated successfully!");
+  console.log("Languages detected:", languages.join(", "));
 }
 
 generate().catch((error) => {
