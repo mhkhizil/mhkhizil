@@ -53,7 +53,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >54.3%</text>
+        >49.8%</text>
       </g>
     
       <g>
@@ -96,7 +96,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >17.6%</text>
+        >19.3%</text>
       </g>
     
       <g>
@@ -139,7 +139,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >9.2%</text>
+        >10.1%</text>
       </g>
     
       <g>
@@ -182,7 +182,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >4.8%</text>
+        >5.2%</text>
       </g>
     
       <g>
@@ -225,7 +225,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >3.4%</text>
+        >3.7%</text>
       </g>
     
       <g>
@@ -268,7 +268,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >3.2%</text>
+        >3.6%</text>
       </g>
     
       <g>
@@ -311,7 +311,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >2.9%</text>
+        >3.2%</text>
       </g>
     
       <g>
@@ -362,7 +362,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >1.6%</text>
+        >1.7%</text>
       </g>
     
       <g>
@@ -491,7 +491,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >0.5%</text>
+        >0.6%</text>
       </g>
     
       <g>
@@ -577,7 +577,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >0.2%</text>
+        >0.3%</text>
       </g>
     
       <g>
@@ -628,7 +628,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >0.1%</text>
+        >0.2%</text>
       </g>
     
       <g>
@@ -722,7 +722,7 @@
           font-size="11"
           fill="#8b949e"
           text-anchor="middle"
-        >0.0%</text>
+        >0.1%</text>
       </g>
     
       <g>
@@ -743,8 +743,8 @@
           y="260"
           width="40"
           height="40"
-          href="https://skillicons.dev/icons?i=linux"
-          xlink:href="https://skillicons.dev/icons?i=linux"
+          href="https://skillicons.dev/icons?i=docker"
+          xlink:href="https://skillicons.dev/icons?i=docker"
         />
       
 
@@ -756,7 +756,7 @@
           font-weight="bold"
           fill="#c9d1d9"
           text-anchor="middle"
-        >Makefile</text>
+        >Dockerfile</text>
 
         <text
           x="661"
@@ -781,22 +781,14 @@
         />
 
         
-        <rect
+        <image
           x="785"
           y="260"
           width="40"
           height="40"
-          rx="8"
-          fill="#30363d"
+          href="https://skillicons.dev/icons?i=linux"
+          xlink:href="https://skillicons.dev/icons?i=linux"
         />
-        <text
-          x="805"
-          y="286"
-          font-size="16"
-          font-weight="bold"
-          fill="#ffffff"
-          text-anchor="middle"
-        >PL</text>
       
 
         <text
@@ -807,7 +799,7 @@
           font-weight="bold"
           fill="#c9d1d9"
           text-anchor="middle"
-        >PLpgSQL</text>
+        >Makefile</text>
 
         <text
           x="805"
@@ -837,8 +829,8 @@
           y="374"
           width="40"
           height="40"
-          href="https://skillicons.dev/icons?i=docker"
-          xlink:href="https://skillicons.dev/icons?i=docker"
+          href="https://skillicons.dev/icons?i=c"
+          xlink:href="https://skillicons.dev/icons?i=c"
         />
       
 
@@ -850,7 +842,7 @@
           font-weight="bold"
           fill="#c9d1d9"
           text-anchor="middle"
-        >Dockerfile</text>
+        >C</text>
 
         <text
           x="85"
@@ -875,14 +867,22 @@
         />
 
         
-        <image
+        <rect
           x="209"
           y="374"
           width="40"
           height="40"
-          href="https://skillicons.dev/icons?i=c"
-          xlink:href="https://skillicons.dev/icons?i=c"
+          rx="8"
+          fill="#30363d"
         />
+        <text
+          x="229"
+          y="400"
+          font-size="16"
+          font-weight="bold"
+          fill="#ffffff"
+          text-anchor="middle"
+        >In</text>
       
 
         <text
@@ -893,7 +893,7 @@
           font-weight="bold"
           fill="#c9d1d9"
           text-anchor="middle"
-        >C</text>
+        >Inno Setup</text>
 
         <text
           x="229"
@@ -918,22 +918,14 @@
         />
 
         
-        <rect
+        <image
           x="353"
           y="374"
           width="40"
           height="40"
-          rx="8"
-          fill="#30363d"
+          href="https://skillicons.dev/icons?i=swift"
+          xlink:href="https://skillicons.dev/icons?i=swift"
         />
-        <text
-          x="373"
-          y="400"
-          font-size="16"
-          font-weight="bold"
-          fill="#ffffff"
-          text-anchor="middle"
-        >In</text>
       
 
         <text
@@ -944,7 +936,7 @@
           font-weight="bold"
           fill="#c9d1d9"
           text-anchor="middle"
-        >Inno Setup</text>
+        >Swift</text>
 
         <text
           x="373"
@@ -969,14 +961,22 @@
         />
 
         
-        <image
+        <rect
           x="497"
           y="374"
           width="40"
           height="40"
-          href="https://skillicons.dev/icons?i=swift"
-          xlink:href="https://skillicons.dev/icons?i=swift"
+          rx="8"
+          fill="#30363d"
         />
+        <text
+          x="517"
+          y="400"
+          font-size="16"
+          font-weight="bold"
+          fill="#ffffff"
+          text-anchor="middle"
+        >Ha</text>
       
 
         <text
@@ -987,7 +987,7 @@
           font-weight="bold"
           fill="#c9d1d9"
           text-anchor="middle"
-        >Swift</text>
+        >Hack</text>
 
         <text
           x="517"
@@ -1012,59 +1012,8 @@
         />
 
         
-        <rect
-          x="641"
-          y="374"
-          width="40"
-          height="40"
-          rx="8"
-          fill="#30363d"
-        />
-        <text
-          x="661"
-          y="400"
-          font-size="16"
-          font-weight="bold"
-          fill="#ffffff"
-          text-anchor="middle"
-        >Ha</text>
-      
-
-        <text
-          x="661"
-          y="427"
-          font-family="Arial, Helvetica, sans-serif"
-          font-size="13"
-          font-weight="bold"
-          fill="#c9d1d9"
-          text-anchor="middle"
-        >Hack</text>
-
-        <text
-          x="661"
-          y="445"
-          font-family="Arial, Helvetica, sans-serif"
-          font-size="11"
-          fill="#8b949e"
-          text-anchor="middle"
-        >0.0%</text>
-      </g>
-    
-      <g>
-        <rect
-          x="740"
-          y="362"
-          width="130"
-          height="100"
-          rx="12"
-          fill="#161b22"
-          stroke="#30363d"
-          stroke-width="1"
-        />
-
-        
         <image
-          x="785"
+          x="641"
           y="374"
           width="40"
           height="40"
@@ -1074,7 +1023,7 @@
       
 
         <text
-          x="805"
+          x="661"
           y="427"
           font-family="Arial, Helvetica, sans-serif"
           font-size="13"
@@ -1084,7 +1033,7 @@
         >Objective-C</text>
 
         <text
-          x="805"
+          x="661"
           y="445"
           font-family="Arial, Helvetica, sans-serif"
           font-size="11"
